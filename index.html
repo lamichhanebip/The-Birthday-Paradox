@@ -21,6 +21,9 @@
     </label>
     <input type="range" id="numberSlider" min="0" max="200" value="100" style="display:block; margin: 10px auto; width: 50%;">
 
+  <button id="showAnswer" style = "display:block; margin: 20px auto;">Reveal Answer</button> 
+  <p id="answer" style="display:none; text-align: center; font-size:24px;">The answer is 23 people!</p>
+
   <script>
   const slider = document.getElementById("numberSlider");
   const numberValue = document.getElementById("numberValue");
@@ -28,8 +31,14 @@
   slider.addEventListener("input", () => {
     numberValue.textContent = slider.value;
   });
+
+  const showAnswerButton = document.getElementById("showAnswer");
+  const answer = document.getElementById("answer");
+  showAnswerButton.addEventListener("click", () => {
+    answer.style.display = "block";
+  });
   </script>  
 
-  
+
   </body>
 </html>
