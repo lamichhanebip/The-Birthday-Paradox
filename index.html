@@ -6,6 +6,7 @@
   <body style = "background-color: #FFD1DC ">
     <bg> 
     <h1 style="font-size:48px;text-align: center;">The Birthday Paradox</h1>
+    <p style = "text-align:center;">created by bipul lamichhane </p>
     <hr style = "width: 65%; border: 2px solid #000; margin-left: auto; margin-right: auto;">
 
     <!-- starting with the code for the actual body --> 
@@ -13,10 +14,22 @@
      <br>
      <p style="font-size:24px; text-align: center; margin-left: 40px; margin-right: 40px;"> Intuitively, you might think it takes a large number of people. For example, if you had 367 people in the room, the probability of a shared birthday would be 100%, so maybe it would be half that or around 183 for a 50% chance. </p>
      <br>
+     <label for="numberSlider" style="display:block; text-align: center; font-size:24px;">How many people do YOU think are needed in a room for a 50% chance of a shared birthday? 
+      <br>
+      <br> 
+    <output id = "numberValue"></output>
+    </label>
+    <input type="range" id="numberSlider" min="0" max="200" value="100" style="display:block; margin: 10px auto; width: 50%;">
 
+  <script>
+  const slider = document.getElementById("numberSlider");
+  const numberValue = document.getElementById("numberValue");
 
+  slider.addEventListener("input", () => {
+    numberValue.textContent = slider.value;
+  });
+  </script>  
 
-    
-     
+  
   </body>
 </html>
