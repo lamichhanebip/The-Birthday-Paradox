@@ -12,9 +12,9 @@
     <!-- starting with the code for the actual body --> 
      <p style="font-size:24px; text-align: center;">How many people do you need in a room for there to be a 50% chance that two of them share a birthday?</p>
      <br>
-     <p style="font-size:24px; text-align: center; margin-left: 40px; margin-right: 40px;"> Intuitively, you might think it takes a large number of people. For example, if you had 367 people in the room, the probability of a shared birthday would be 100%, so maybe it would be half that or around 183 for a 50% chance. </p>
+     <p style="font-size:24px; text-align: center; margin-left: 40px; margin-right: 40px;"> Intuitively, you might think it takes a large number of people. For example, if you had 367 people in a room, a shared birthday is guaranteed (assuming 366 possible birthdays), so maybe it would be half that or around 183 for a 50% chance. </p>
      <br>
-     <label for="numberSlider" style="display:block; text-align: center; font-size:24px;">How many people do YOU think are needed in a room for a 50% chance of a shared birthday? 
+     <label for="numberSlider" style="display:block; text-align: center; font-size:24px;">How many different people do you think are needed to be in a room such that there is a 50% chance of a shared birthday? 
       <br>
       <br> 
     <output id = "numberValue"></output>
@@ -24,20 +24,68 @@
   <button id="showAnswer" style = "display:block; margin: 20px auto;">Reveal Answer</button> 
   <p id="answer" style="display:none; text-align: center; font-size:24px;">The answer is 23 people!</p>
 
+    <hr style = "width: 50%; border: 2px solid #000; margin-left: auto; margin-right: auto;">
+    <h2 style="text-align: center; font-size: 32px;"> Explanation </h2> 
+
+  <p style = "font-size: 24px; text-align: center; margin: 40px 40px auto"> This might be quite confusing but its completely supported by math. <br><br>The reason this is such a confusing paradox is where your mind immediatly goes when it thinks of this problem. Your mind immediatly thinks, what is the percentage that someone has the same birthday as ME? But the question is not asking that, it is asking what the probablity of ANYONE in the room having the same birthday as ANYONE else in the room. <br><br> The reason the number is so low is because there are so many different combinations of people in the same room. For example a room with 23 people has 23 choose 2 combinations of people, which is 253 different combinations. This goes up increasingly rapidly as the number of the people in the room increases. Each extra person added will add more combinations of people in the room, which increases the probability of a shared birthday. 
+  </p>
+<br>
+<br> 
+  <hr style = "width: 50%; border: 2px solid #000; margin-left: auto; margin-right: auto;">
+  <h2 style="text-align: center; font-size: 32px;"> Birthday Probability Calculator </h2>
+
+  <p style = "font-size: 24px; text-align: center; margin: 40px 40px auto"> This calculator will calculate the probability of a shared birthday in a room with a certain number of people. </p>
+  <label for="calculatorSlider"> 
+
+    Number of people: <output id = "calculatorPeople">23</output>
+  </label>
+  <input type="range" id="calculatorSlider" min="1" max="100" value="23">
+
+  <p> Chance of a shared birthday = 
+    1- chance of no shared birthdays 
+  </p>
+
+  <table> 
+    <caption> Chance of a shared birthday in a room given a certain number of people </caption>
+    <thead> 
+      <tr> 
+        <th> Number of People </th>
+        <th> Chance of no match </th>
+        <th> Chance of a match </th>
+      </tr>
+    </thead> 
+    <tbody id = "calculationSteps"></tbody>
+  </table>
+
+
+
   <script>
   const slider = document.getElementById("numberSlider");
   const numberValue = document.getElementById("numberValue");
 
-  slider.addEventListener("input", () => {
+  function updateGuess() {
     numberValue.textContent = slider.value;
-  });
+  }
+
+  slider.addEventListener("input", updateGuess);
+  updateGuess();
 
   const showAnswerButton = document.getElementById("showAnswer");
   const answer = document.getElementById("answer");
   showAnswerButton.addEventListener("click", () => {
     answer.style.display = "block";
+
+  calculatorSlider = document.getElementById("calculatorSlider");
+  calculatorPeople = document.getElementById("calculatorPeople");
+  calculatorSteps = document.getElementById("calculationSteps");
+
+
+
+
   });
   </script>  
+
+
 
 
   </body>
