@@ -2,8 +2,14 @@
 <html>
   <head>
     <title>The Birthday Paradox</title>
+    <style>
+      table th,
+      table td {
+        padding: 8px 24px;
+      }
+    </style>
   </head>
-  <body style = "background-color: #FFD1DC ">
+  <body style="background-color: #FFD1DC; text-align: center;">
     <bg> 
     <h1 style="font-size:48px;text-align: center;">The Birthday Paradox</h1>
     <p style = "text-align:center;">created by bipul lamichhane </p>
@@ -35,29 +41,44 @@
   <h2 style="text-align: center; font-size: 32px;"> Birthday Probability Calculator </h2>
 
   <p style = "font-size: 24px; text-align: center; margin: 40px 40px auto"> This calculator will calculate the probability of a shared birthday in a room with a certain number of people. </p>
-  <label for="calculatorSlider"> 
-
-    Number of people: <output id = "calculatorPeople">23</output>
+  <label for="calculatorSlider" style="display: block; font-size: 24px; text-align: center; margin: 40px 40px auto;">
+    Number of people: <output id="calculatorPeople">23</output>
   </label>
-  <input type="range" id="calculatorSlider" min="1" max="100" value="23">
+  <input type="range" id="calculatorSlider" min="1" max="100" value="23"
+         style="display: block; margin: 10px auto; width: 50%;">
 
-  <p> Chance of a shared birthday = 
-    1- chance of no shared birthdays 
+  <p style="font-size: 24px; text-align: center;">
+    Chance of a shared birthday in a room given a certain number of people:
+    <strong><output id="sharedBirthdayChance">50.73%</output></strong>
   </p>
 
-  <table> 
-    <caption> Chance of a shared birthday in a room given a certain number of people </caption>
-    <thead> 
-      <tr> 
-        <th> Number of People </th>
-        <th> Chance of no match </th>
-        <th> Chance of a match </th>
-      </tr>
-    </thead> 
-    <tbody id = "calculationSteps"></tbody>
-  </table>
+  <p style="font-size: 24px; text-align: center; margin: 40px 40px auto;">
+    Chance of a shared birthday = 1 - chance of no shared birthdays
+  </p>
 
+  <details style="margin: 40px auto; width: fit-content; font-size: 24px;">
+    <summary style="cursor: pointer;">Show birthday probability table</summary>
+    <table style="margin: 40px auto; text-align: center; font-size: 24px;">
+      <caption> Chance of a shared birthday in a room given a certain number of people </caption>
+      <thead>
+        <tr>
+          <th> Number of People </th>
+          <th> Chance of no match </th>
+          <th> Chance of a match </th>
+        </tr>
+      </thead>
+      <tbody id = "calculationSteps"></tbody>
+    </table>
+  </details>
 
+  <p style="font-size: 24px; text-align: center; margin: 40px 40px auto;">
+    The table above shows the chance of a shared birthday and the chance of there not being a shared birthday in a room given a certain number of people. 
+  
+  <br> 
+  <br> 
+    As you can see in the table, the chance of a shared birthday increases rapidly as until it reaches its upper bound and then the growth is slower and more logistic. We can now count the birthday paradox as solved, with mathematics. 
+
+  </p>
 
   <script>
   const slider = document.getElementById("numberSlider");
@@ -74,15 +95,38 @@
   const answer = document.getElementById("answer");
   showAnswerButton.addEventListener("click", () => {
     answer.style.display = "block";
-
-  calculatorSlider = document.getElementById("calculatorSlider");
-  calculatorPeople = document.getElementById("calculatorPeople");
-  calculatorSteps = document.getElementById("calculationSteps");
-
-
-
-
   });
+
+  const calculatorSlider = document.getElementById("calculatorSlider");
+  const calculatorPeople = document.getElementById("calculatorPeople");
+  const calculationSteps = document.getElementById("calculationSteps");
+  const sharedBirthdayChance = document.getElementById("sharedBirthdayChance");
+
+  function updateCalculator() {
+    const people = Number(calculatorSlider.value);
+    let chanceNoMatch = 1;
+
+    calculationSteps.replaceChildren();
+
+    for (let count = 1; count <= people; count++) {
+      const chanceThisPersonHasNoMatchingBirthday =
+        (365 - (count - 1)) / 365;
+      chanceNoMatch *= chanceThisPersonHasNoMatchingBirthday;
+
+      const chanceMatch = 1 - chanceNoMatch;
+      const row = calculationSteps.insertRow();
+
+      row.insertCell().textContent = count;
+      row.insertCell().textContent = `${(chanceNoMatch * 100).toFixed(2)}%`;
+      row.insertCell().textContent = `${(chanceMatch * 100).toFixed(2)}%`;
+    }
+
+    calculatorPeople.textContent = people;
+    sharedBirthdayChance.textContent = `${((1 - chanceNoMatch) * 100).toFixed(2)}%`;
+  }
+
+  calculatorSlider.addEventListener("input", updateCalculator);
+  updateCalculator();
   </script>  
 
 
